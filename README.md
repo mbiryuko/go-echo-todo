@@ -1,36 +1,36 @@
 # go-echo-todo
 
-To-Do REST API на Go + Echo. CRUD над `Task` (хранение в памяти).
+Go + Echo негізінде жасалған To-Do REST API. `Task` үшін CRUD (деректер жадыда сақталады).
 
-## Эндпоинты
+## Эндпоинттер
 
-| Метод  | Путь        | Действие                    |
-|--------|-------------|-----------------------------|
-| GET    | /tasks      | список всех задач           |
-| POST   | /tasks      | создать задачу              |
-| GET    | /tasks/:id  | получить одну задачу        |
-| PUT    | /tasks/:id  | изменить / отметить done    |
-| DELETE | /tasks/:id  | удалить задачу              |
+| Әдіс   | Жол         | Әрекеті                      |
+|--------|-------------|------------------------------|
+| GET    | /tasks      | барлық тапсырмалар тізімі    |
+| POST   | /tasks      | тапсырма құру                |
+| GET    | /tasks/:id  | бір тапсырманы алу           |
+| PUT    | /tasks/:id  | өзгерту / орындалды деп белгілеу |
+| DELETE | /tasks/:id  | тапсырманы жою                |
 
-## Запуск
+## Іске қосу
 
-```bash
+\`\`\`bash
 go mod tidy
 go run main.go
-```
+\`\`\`
 
-## Проверка
+## Тексеру
 
-```bash
-# создать задачу
-curl -X POST localhost:3333/tasks -d '{"title":"Сделать задание","done":false}'
+\`\`\`bash
+# тапсырма құру
+curl -X POST localhost:3333/tasks -H "Content-Type: application/json" -d '{"title":"Тапсырманы орындау","done":false}'
 
-# посмотреть все задачи
+# барлық тапсырмаларды қарау
 curl localhost:3333/tasks
 
-# отметить выполненной (id=1)
-curl -X PUT localhost:3333/tasks/1 -d '{"title":"Сделать задание","done":true}'
+# орындалды деп белгілеу (id=1)
+curl -X PUT localhost:3333/tasks/1 -H "Content-Type: application/json" -d '{"title":"Тапсырманы орындау","done":true}'
 
-# удалить
+# жою
 curl -X DELETE localhost:3333/tasks/1
-```
+\`\`\`
