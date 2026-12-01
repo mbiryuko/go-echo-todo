@@ -5,23 +5,23 @@ Go + Echo негізінде жасалған To-Do REST API. `Task` үшін CR
 ## Эндпоинттер
 
 | Әдіс   | Жол         | Әрекеті                      |
-|--------|-------------|------------------------------|
-| GET    | /tasks      | барлық тапсырмалар тізімі    |
-| POST   | /tasks      | тапсырма құру                |
-| GET    | /tasks/:id  | бір тапсырманы алу           |
+|--------|-------------|-------------------------------|
+| GET    | /tasks      | барлық тапсырмалар тізімі     |
+| POST   | /tasks      | тапсырма құру                  |
+| GET    | /tasks/:id  | бір тапсырманы алу             |
 | PUT    | /tasks/:id  | өзгерту / орындалды деп белгілеу |
-| DELETE | /tasks/:id  | тапсырманы жою                |
+| DELETE | /tasks/:id  | тапсырманы жою                 |
 
 ## Іске қосу
 
-\`\`\`bash
+```bash
 go mod tidy
 go run main.go
-\`\`\`
+```
 
 ## Тексеру
 
-\`\`\`bash
+```bash
 # тапсырма құру
 curl -X POST localhost:3333/tasks -H "Content-Type: application/json" -d '{"title":"Тапсырманы орындау","done":false}'
 
@@ -33,4 +33,4 @@ curl -X PUT localhost:3333/tasks/1 -H "Content-Type: application/json" -d '{"tit
 
 # жою
 curl -X DELETE localhost:3333/tasks/1
-\`\`\`
+```
